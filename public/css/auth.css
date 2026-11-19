@@ -1,0 +1,91 @@
+/* Halaman masuk Tiro's Gym: foto gym + garis diagonal oranye, form di tengah. */
+.auth-body { background: #050505; margin: 0; }
+
+.auth-stage {
+    --ember: #ff5a1f;
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center; padding: 72px 24px 40px;
+    color: #fff;
+    background:
+        radial-gradient(55% 62% at 50% 52%, rgba(0, 0, 0, .78), rgba(0, 0, 0, .38) 100%),
+        linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)),
+        url('../img/login-bg.jpg') 72% 40% / cover no-repeat,
+        #050505;
+}
+
+/* ---------- garis diagonal ---------- */
+/* Tiap garis = jajaran genjang dari atas ke bawah layar, miring ke kiri sejauh --lean. Kolom form di tengah dibiarkan bersih. */
+.auth-slashes { --lean: 26vh; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sl { position: absolute; inset: 0; }
+.sl-a { clip-path: polygon(15vw 0, 27vw 0, calc(27vw - var(--lean)) 100%, calc(15vw - var(--lean)) 100%); background: linear-gradient(180deg, #ff6a22, #d63f08); }
+.sl-b { clip-path: polygon(29vw 0, 34vw 0, calc(34vw - var(--lean)) 100%, calc(29vw - var(--lean)) 100%); background: rgba(0, 0, 0, .5); }
+.sl-c { clip-path: polygon(83vw 0, 93vw 0, calc(93vw - var(--lean)) 100%, calc(83vw - var(--lean)) 100%); background: linear-gradient(180deg, rgba(255, 90, 31, .8), rgba(185, 51, 5, .8)); }
+.sl-d { clip-path: polygon(95vw 0, 100vw 0, calc(100vw - var(--lean)) 100%, calc(95vw - var(--lean)) 100%); background: rgba(0, 0, 0, .55); }
+.hl { position: absolute; width: 1px; background: rgba(255, 255, 255, .55); transform: rotate(24deg); transform-origin: top; }
+.hl-a { left: 9vw;  bottom: 12vh; height: 18vh; }
+.hl-b { right: 5vw; bottom: 16vh; height: 15vh; }
+
+/* satu gerakan saat halaman dibuka: garis oranye menyelip masuk */
+@media (prefers-reduced-motion: no-preference) {
+    .sl-a, .sl-c { animation: slash-in .7s cubic-bezier(.2, .8, .2, 1) both; }
+    .sl-c { animation-delay: .08s; }
+    @keyframes slash-in { from { translate: 0 -40vh; opacity: 0; } }
+}
+
+/* ---------- konten ---------- */
+.auth-tag { position: absolute; top: 24px; left: 28px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: rgba(255, 255, 255, .9); }
+
+.auth-card { width: 100%; max-width: 360px; text-align: center; }
+.auth-logo { display: block; width: 170px; height: auto; margin: 0 auto 18px; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .6)); }
+.auth-card h1 { font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -.02em; margin: 0 0 6px; color: #fff; }
+.auth-card .sub { color: rgba(255, 255, 255, .72); font-size: 14px; margin: 0 0 26px; }
+
+.auth-field { text-align: left; margin-bottom: 18px; }
+.auth-card .form-label { color: rgba(255, 255, 255, .8); font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.auth-card .form-control {
+    background: transparent; color: #fff; height: 44px; font-size: 16px; padding: 6px 0;
+    border: 0; border-bottom: 1.5px solid rgba(255, 255, 255, .5); border-radius: 0; box-shadow: none;
+}
+.auth-card .form-control:hover { border-bottom-color: rgba(255, 255, 255, .85); }
+.auth-card .form-control:focus { background: transparent; color: #fff; border-bottom-color: var(--ember); box-shadow: 0 1.5px 0 var(--ember); outline: 0; }
+.auth-card .form-control.is-invalid { border-bottom-color: #ff8f7a; background-image: none; padding-right: 0; }
+.auth-card .pw-wrap .form-control { padding-right: 44px; }
+/* isian otomatis browser jangan menimpa tema gelap */
+.auth-card .form-control:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: 0 0 0 1000px #151515 inset; caret-color: #fff; }
+
+.pw-wrap { position: relative; }
+.pw-toggle { position: absolute; top: 50%; right: 0; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: transparent; color: rgba(255, 255, 255, .75); display: grid; place-items: center; border-radius: 4px; }
+.pw-toggle:hover { color: #fff; }
+.pw-toggle:focus-visible, .auth-link:focus-visible, .btn-go:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+.auth-err { color: #ffa08c; font-size: 13px; margin-top: 6px; }
+.auth-alert { text-align: left; font-size: 13.5px; padding: 10px 12px; margin-bottom: 18px; color: #c9f4d8; background: rgba(46, 160, 90, .2); border-left: 3px solid #3ecf7f; }
+
+.auth-row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 22px; }
+.auth-card .form-check-input { width: 17px; height: 17px; margin-top: 0; background-color: transparent; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 3px; }
+.auth-card .form-check-input:checked { background-color: var(--ember); border-color: var(--ember); }
+.auth-card .form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(255, 90, 31, .35); }
+.auth-card .form-check-label { color: rgba(255, 255, 255, .85); font-size: 13.5px; padding-left: 4px; }
+
+.auth-link { color: #fff; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.auth-link:hover { color: var(--ember); }
+
+.btn-go { width: 100%; height: 50px; border: 0; border-radius: 4px; background: var(--ember); color: #0a0a0a; font-weight: 700; font-size: 16px; transition: background-color .15s; }
+.btn-go:hover { background: #ff7a45; }
+.btn-go:active { background: #e8490f; }
+
+.auth-foot { margin: 22px 0 0; color: rgba(255, 255, 255, .6); font-size: 12.5px; line-height: 1.5; }
+
+/* ---------- layar kecil ---------- */
+@media (max-width: 767.98px) {
+    .auth-stage { padding: 64px 22px 32px; background-position: 70% 30%; }
+    .auth-slashes { --lean: 18vh; }
+    /* di HP garis hanya menghiasi tepi atas-kiri dan bawah-kanan, redup supaya teks tetap terbaca */
+    .sl-a { clip-path: polygon(0 0, 20vw 0, calc(20vw - var(--lean)) 100%, calc(0px - var(--lean)) 100%); opacity: .8; }
+    .sl-b { clip-path: polygon(22vw 0, 27vw 0, calc(27vw - var(--lean)) 100%, calc(22vw - var(--lean)) 100%); }
+    .sl-c { clip-path: polygon(calc(100vw + var(--lean) - 6vw) 0, calc(100vw + var(--lean) + 8vw) 0, calc(100vw + 8vw) 100%, calc(100vw - 6vw) 100%); opacity: .7; }
+    .sl-d, .hl { display: none; }
+    .auth-tag { left: 22px; top: 20px; }
+    .auth-logo { width: 140px; }
+}
