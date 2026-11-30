@@ -53,6 +53,26 @@ class ReportService
             $keliling = (int) $mine->where('type', 'keliling')->sum('trainer_share');
             $insentif = (int) ($inc[$t->id] ?? 0);
             $total    = $paket + $harian + $keliling + $insentif;
+            // Rincian asal gaji: per sumber, berapa client (orang), berapa transaksi (kali), dan berapa gajinya
+            $breakdown = [];
+            foreach ([
+                'paket_8'  => '8x Sesi',
+                'paket_16' => '16x Sesi',
+                'paket_20' => '20x Sesi',
+                'harian'   => 'Member Harian (Gym + PT)',
+                'keliling' => 'Tiros Keliling',
+            ] as $type => $label) {
+                $rows = $mine->where('type', $type);
+                if ($rows->isEmpty()) {
+                    continue;
+                }
+                $breakdown[] = [
+                    'label'     => $label,
+                    'clients'   => $rows->map(fn ($x) => $x->member_id ?? 'n:' . $x->client_name)->unique()->count(),
+                    'transaksi' => $rows->count(),
+                    'gaji'      => (int) $rows->sum('trainer_share'),
+                ];
+            }
 
             if (! $t->is_active && $total === 0) {
                 continue;
@@ -69,6 +89,7 @@ class ReportService
                 'clients'      => $mine->pluck('member_id')->filter()->unique()->count(),
                 'transactions' => $mine->count(),
                 'revenue'      => (int) $mine->sum('amount'),
+                'breakdown'    => $breakdown,
             ];
         }
 

@@ -15,13 +15,17 @@ class PayrollController extends Controller
     {
         $ym = Fmt::ym($request->query('bulan'));
         [$start, $end] = Fmt::monthRange($ym);
+        
+        $ptId = $request->integer('pt') ?: null;
 
         return view('penggajian.index', [
             'ym'      => $ym,
+            'ptId'    => $ptId,
             'report'  => $reports->month($ym),
             'details' => Transaction::with('trainer')
                 ->whereBetween('date', [$start, $end])
                 ->where('trainer_share', '>', 0)
+                ->when($ptId, fn ($q) => $q->where('trainer_id', $ptId))
                 ->orderByDesc('date')->orderByDesc('id')
                 ->paginate(Fmt::PER_PAGE)->withQueryString(),
             'trainers' => Trainer::where('is_active', true)->orderBy('name')->get(),

@@ -86,9 +86,69 @@
         </div>
     </div>
 </div>
+<div class="row g-3 mb-3">
+    @foreach ($report['trainers'] as $row)
+        @continue(empty($row['breakdown']) && $row['insentif'] === 0)
+        <div class="col-md-6 col-xl-4">
+            <div class="card h-100">
+                <div class="panel-head">
+                    <div>
+                        <div class="t">{{ $row['trainer']->name }}</div>
+                        <div class="panel-sub">Asal gaji ¡¤ {{ Fmt::monthLabel($ym) }}</div>
+                    </div>
+                </div>
+                <div class="table-responsive pt-2">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Sumber</th>
+                                <th class="text-end">Client</th>
+                                <th class="text-end">Transaksi</th>
+                                <th class="text-end">Gaji</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach ($row['breakdown'] as $b)
+                            <tr>
+                                <td>{{ $b['label'] }}</td>
+                                <td class="text-end">{{ $b['clients'] }} orang</td>
+                                <td class="text-end">{{ $b['transaksi'] }}x</td>
+                                <td class="text-end">{{ Fmt::num($b['gaji']) }}</td>
+                            </tr>
+                        @endforeach
+                        @if ($row['insentif'] > 0)
+                            <tr>
+                                <td>Insentif</td><td></td><td></td>
+                                <td class="text-end">{{ Fmt::num($row['insentif']) }}</td>
+                            </tr>
+                        @endif
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Total gaji</td>
+                                <td class="text-end fw-semibold">{{ Fmt::rp($row['total']) }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
 
 <div class="card">
-    <div class="panel-head"><div class="t">Rincian bagian PT per transaksi</div></div>
+    <div class="panel-head">
+        <div class="t">Rincian bagian PT per transaksi</div>
+        <form method="get" class="d-flex gap-2 no-print">
+            <input type="hidden" name="bulan" value="{{ $ym }}">
+            <select name="pt" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Filter PT">
+                <option value="">Semua PT</option>
+                @foreach ($report['trainers'] as $row)
+                    <option value="{{ $row['trainer']->id }}" @selected($ptId === $row['trainer']->id)>{{ $row['trainer']->name }}</option>
+                @endforeach
+            </select>
+        </form>
+    </div>
     <div class="table-responsive pt-2">
         <table class="table table-hover">
             <thead>
