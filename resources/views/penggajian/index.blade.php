@@ -27,6 +27,7 @@
                             <th class="text-end">Keliling</th>
                             <th class="text-end">Insentif</th>
                             <th class="text-end">Total gaji</th>
+                            <th class="text-center" style="width:90px">Rincian</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -38,6 +39,10 @@
                             <td class="text-end">{{ Fmt::num($row['keliling']) }}</td>
                             <td class="text-end">{{ Fmt::num($row['insentif']) }}</td>
                             <td class="text-end fw-semibold">{{ Fmt::rp($row['total']) }}</td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-dark py-0 px-3 no-print"
+                                        data-bs-toggle="modal" data-bs-target="#detailPt{{ $row['trainer']->id }}">Detail</button>
+                            </td>
                         </tr>
                     @empty
                         <tr><td colspan="6"><div class="empty"><i class="bi bi-person-badge"></i><div class="t">Belum ada PT</div>Tambahkan PT di menu Data PT.</div></td></tr>
@@ -86,55 +91,6 @@
         </div>
     </div>
 </div>
-<div class="row g-3 mb-3">
-    @foreach ($report['trainers'] as $row)
-        @continue(empty($row['breakdown']) && $row['insentif'] === 0)
-        <div class="col-md-6 col-xl-4">
-            <div class="card h-100">
-                <div class="panel-head">
-                    <div>
-                        <div class="t">{{ $row['trainer']->name }}</div>
-                        <div class="panel-sub">Asal gaji ¡¤ {{ Fmt::monthLabel($ym) }}</div>
-                    </div>
-                </div>
-                <div class="table-responsive pt-2">
-                    <table class="table table-sm mb-0">
-                        <thead>
-                            <tr>
-                                <th>Sumber</th>
-                                <th class="text-end">Client</th>
-                                <th class="text-end">Transaksi</th>
-                                <th class="text-end">Gaji</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        @foreach ($row['breakdown'] as $b)
-                            <tr>
-                                <td>{{ $b['label'] }}</td>
-                                <td class="text-end">{{ $b['clients'] }} orang</td>
-                                <td class="text-end">{{ $b['transaksi'] }}x</td>
-                                <td class="text-end">{{ Fmt::num($b['gaji']) }}</td>
-                            </tr>
-                        @endforeach
-                        @if ($row['insentif'] > 0)
-                            <tr>
-                                <td>Insentif</td><td></td><td></td>
-                                <td class="text-end">{{ Fmt::num($row['insentif']) }}</td>
-                            </tr>
-                        @endif
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="3">Total gaji</td>
-                                <td class="text-end fw-semibold">{{ Fmt::rp($row['total']) }}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-        </div>
-    @endforeach
-</div>
 
 <div class="card">
     <div class="panel-head">
@@ -172,4 +128,60 @@
     </div>
     {{ $details->links('partials.pagination') }}
 </div>
+@foreach ($report['trainers'] as $row)
+    <div class="modal fade" id="detailPt{{ $row['trainer']->id }}" tabindex="-1"
+         aria-labelledby="detailPtLabel{{ $row['trainer']->id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="detailPtLabel{{ $row['trainer']->id }}">{{ $row['trainer']->name }}</h5>
+                        <div class="text-muted small">Asal gaji - {{ Fmt::monthLabel($ym) }}</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    @if (empty($row['breakdown']) && $row['insentif'] === 0)
+                        <div class="text-muted">Belum ada transaksi atau insentif untuk PT ini di bulan ini.</div>
+                    @else
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Sumber</th>
+                                        <th class="text-end">Client</th>
+                                        <th class="text-end">Transaksi</th>
+                                        <th class="text-end">Gaji</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                @foreach ($row['breakdown'] as $b)
+                                    <tr>
+                                        <td>{{ $b['label'] }}</td>
+                                        <td class="text-end">{{ $b['clients'] }} orang</td>
+                                        <td class="text-end">{{ $b['transaksi'] }}x</td>
+                                        <td class="text-end">{{ Fmt::num($b['gaji']) }}</td>
+                                    </tr>
+                                @endforeach
+                                @if ($row['insentif'] > 0)
+                                    <tr>
+                                        <td>Insentif</td><td></td><td></td>
+                                        <td class="text-end">{{ Fmt::num($row['insentif']) }}</td>
+                                    </tr>
+                                @endif
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">Total gaji</td>
+                                        <td class="text-end fw-semibold">{{ Fmt::rp($row['total']) }}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+@endforeach
 @endsection
